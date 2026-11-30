@@ -97,5 +97,19 @@ python -m unittest discover -s tests -v
 Os testes substituem a conexão edge-tts por um stream controlado para conferir áudio,
 tempos exatos, configuração e propagação de erros; não fazem síntese online.
 
+### Prévia rápida e render final
+
+Na raiz do projeto Remotion (com `scripts/render-short.mjs` copiado de `templates/scripts/`):
+
+```bash
+# prévia: 720x1280, 15 fps (renderiza 1 a cada 2 quadros, bem mais rápido)
+node scripts/render-short.mjs preview out/meu-short/previa.mp4 out/meu-short/audio/mix.wav
+# final: 1080x1920, 30 fps, pronto pro Shorts
+node scripts/render-short.mjs final out/meu-short/final.mp4 out/meu-short/audio/mix.wav
+```
+
+Use `2k` no lugar de `final` para 1440x2560. A composição continua 1080x1920 a 30 fps;
+só muda a escala de saída e o passo de quadros, então o tempo da história não muda.
+
 ## Licença
 Código e documentação sob licença MIT (veja `LICENSE`), mantendo o aviso de copyright do autor original.

@@ -73,6 +73,8 @@ User rules that apply:
    - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
    - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
 10. **Final render.**
+    - Quick check: `node scripts/render-short.mjs preview out/<name>/preview.mp4 out/<name>/audio/mix.wav` (720x1280, 15 fps, every 2nd frame).
+    - Upload version: `node scripts/render-short.mjs final out/<name>/final.mp4 out/<name>/audio/mix.wav` (1080x1920, 30 fps). `2k` gives 1440x2560. The script muxes the audio itself.
     - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
     - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
     - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
