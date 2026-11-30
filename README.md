@@ -59,5 +59,43 @@ você recebe o render em 2K e a mixagem de som.
 - **Conteúdo próprio:** história, personagens e voz devem ser sempre seus. Use as referências para o visual, não
   para o conteúdo.
 
+### Gerar narração PT-BR e `words.json`
+
+O gerador de voz usa o pacote **Python** `edge-tts` (grátis, sem chave, mas requer internet).
+Na raiz deste repositório:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e .
+python voice/generate-voices.py --outdir ./voice "Olá Brasil! Esta é a nossa história."
+```
+
+O padrão é `pt-BR-FranciscaNeural`. Para Antonio, acrescente
+`--voice pt-BR-AntonioNeural`. Também é possível usar `--config config.json`:
+
+```json
+{
+  "language": "pt-BR",
+  "voice": "pt-BR-AntonioNeural",
+  "text": "Olá Brasil! Esta é a nossa história."
+}
+```
+
+São gerados `voice.mp3` (o formato entregue pelo serviço) e `words.json`, com
+`word`, `s` e `e` em segundos. Os tempos vêm dos eventos `WordBoundary`, sem
+redistribuição uniforme. Se a dependência, a conexão ou os eventos falharem, o comando
+termina com erro: não produz legendas estimadas. Para fluxos que exigem WAV, converta
+com `ffmpeg -i voice/voice.mp3 voice/voice.wav`.
+
+Testes de regressão, sem dependências externas:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Os testes substituem a conexão edge-tts por um stream controlado para conferir áudio,
+tempos exatos, configuração e propagação de erros; não fazem síntese online.
+
 ## Licença
 Código e documentação sob licença MIT (veja `LICENSE`), mantendo o aviso de copyright do autor original.
